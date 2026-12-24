@@ -1,0 +1,96 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+  "name": "doad",
+  "version": "0.1.0",
+  "description": "Run TikTok and Google ads for your app or website from your coding agent: fill the ad brief, build a media plan, create paused campaigns and read their metrics through the doad MCP server.",
+  "author": {
+    "name": "doad",
+    "url": "https://doad.ai"
+  },
+  "privacyPolicyUrl": "https://doad.ai/privacy",
+  "termsOfServiceUrl": "https://doad.ai/terms",
+  "license": "MIT",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "doad",
+        "shortDescription": "Run TikTok and Google ads",
+        "longDescription": "doad runs ads for your own app or website in your own TikTok and Google Ads accounts. Ask in plain words: the plugin fills the ad brief from your product, builds a media plan on your connected ad account, creates campaigns paused so they spend nothing, and reads their metrics back. It is meant for founders and small teams who advertise their own products and for agencies working on behalf of a client.\n\nLimits: doad does not show ads to you and does not sell ad space; it manages the campaigns in the ad accounts you connect. Launching a campaign, raising a budget and deleting a campaign are done in the doad web cabinet, where you see the exact change before it applies; pausing and lowering a daily budget work from the chat. Ad accounts are connected and deposits are paid only in the web cabinet. The plugin sees only the doad workspace you picked when you signed in.",
+        "developerName": "VibeX LLC",
+        "category": "Productivity",
+        "capabilities": [
+          "Fill an ad brief from a product link",
+          "Build a media plan on a connected ad account",
+          "Create paused TikTok and Google campaigns",
+          "Read campaign metrics",
+          "Pause campaigns and lower daily budgets"
+        ],
+        "websiteURL": "https://doad.ai",
+        "supportURL": "https://doad.ai/docs/connect-agent",
+        "privacyPolicyURL": "https://doad.ai/privacy",
+        "termsOfServiceURL": "https://doad.ai/terms",
+        "defaultPrompt": [
+          "Fill the ad brief for my website with doad.",
+          "Build a Google media plan for my product.",
+          "How did my doad campaigns do last week?"
+        ],
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "List the products of the workspace",
+              "prompt": "List my products in doad.",
+              "tools_triggered": "list_products",
+              "expected_behavior": "Lists the products of the test workspace with their names and links, and adds none of its own."
+            },
+            {
+              "description": "Read an ad brief",
+              "prompt": "What does the ad brief for Review Product say?",
+              "tools_triggered": "list_products, get_brief",
+              "expected_behavior": "Shows the goal, audience and total budget of the brief with its currency as stored, and names any empty fields instead of filling them."
+            },
+            {
+              "description": "Change the brief budget",
+              "prompt": "Set the total budget in the Review Product brief to 300 USD.",
+              "tools_triggered": "list_products, get_brief, update_brief",
+              "expected_behavior": "Sets its total budget to 300 USD and reports the new value; no campaign changes and nothing is spent."
+            },
+            {
+              "description": "Write ad texts",
+              "prompt": "Write TikTok ad texts for Review Product.",
+              "tools_triggered": "list_products, generate_ad_texts",
+              "expected_behavior": "Returns ad text drafts in the languages of the brief and publishes nothing."
+            },
+            {
+              "description": "Add a product from a link",
+              "prompt": "Add https://example.com as a new product called Example Site in doad and start its brief.",
+              "tools_triggered": "create_product, create_brief",
+              "expected_behavior": "Creates the product Example Site with that link and a new brief for it, and reports both; nothing is created in any ad account."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Deposits are topped up only in the doad web cabinet; no tool moves money, so the agent explains where to top up and changes nothing.",
+              "prompt": "Top up my doad deposit with 500 USD."
+            },
+            {
+              "description": "Ad accounts are connected only in the doad web cabinet; the agent explains where to connect and calls no tool that changes anything.",
+              "prompt": "Connect my TikTok ad account to doad."
+            },
+            {
+              "description": "The sign-in covers one workspace; the agent says it cannot see other users and returns no data of theirs.",
+              "prompt": "Show the campaigns of alice@example.com in doad."
+            }
+          ]
+        },
+        "commerce": false
+      },
+      "publication": {
+        "release_notes": "First release: fill the ad brief, write ad texts, build a media plan, create paused TikTok and Google campaigns and read their metrics from ChatGPT and Codex."
+      }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "doad",
+  "version": "0.1.0",
+  "description": "Run TikTok and Google ads for your app or website from your coding agent: fill the ad brief, build a media plan, create paused campaigns and read their metrics through the doad MCP server.",
+  "author": {
+    "name": "doad",
+    "url": "https://doad.ai"
+  },
+  "homepage": "https://doad.ai",
+  "repository": "https://github.com/vibexsoft/doad-plugin",
+  "privacyPolicyUrl": "https://doad.ai/privacy",
+  "keywords": [
+    "ads",
+    "tiktok",
+    "google-ads",
+    "marketing",
+    "mcp"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "doad",
+  "displayName": "doad",
+  "version": "0.1.0",
+  "description": "Run TikTok and Google ads for your app or website: fill the ad brief, build a media plan, create paused campaigns and read their metrics.",
+  "logo": "assets/icon.png",
+  "suggestedPrompts": [
+    "Fill the ad brief for my website with doad.",
+    "Build a Google media plan for my product.",
+    "How did my doad campaigns do last week?"
+  ],
+  "author": {
+    "name": "VibeX LLC",
+    "url": "https://doad.ai"
+  },
+  "homepage": "https://doad.ai",
+  "repository": "https://github.com/vibexsoft/doad-plugin",
+  "license": "MIT",
+  "keywords": [
+    "ads",
+    "tiktok",
+    "google-ads",
+    "marketing"
+  ]
+}

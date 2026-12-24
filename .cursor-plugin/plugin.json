@@ -1,0 +1,27 @@
+{
+  "name": "doad",
+  "displayName": "doad",
+  "version": "0.1.0",
+  "description": "Run TikTok and Google ads for your app or website.",
+  "author": {
+    "name": "VibeX LLC",
+    "email": "contact@vibexsoft.com"
+  },
+  "homepage": "https://doad.ai",
+  "repository": "https://github.com/vibexsoft/doad-plugin",
+  "license": "MIT",
+  "logo": "assets/logo.svg",
+  "keywords": [
+    "ads",
+    "tiktok",
+    "google-ads",
+    "marketing",
+    "mcp"
+  ],
+  "category": "integrations",
+  "mcpServers": {
+    "doad": {
+      "url": "https://doad.ai/mcp"
+    }
+  }
+}

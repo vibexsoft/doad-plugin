@@ -1,0 +1,14 @@
+{
+  "name": "doad",
+  "owner": {
+    "name": "doad"
+  },
+  "description": "The doad plugin: TikTok and Google ads for your app or website, run from your coding agent.",
+  "plugins": [
+    {
+      "name": "doad",
+      "source": "./",
+      "description": "Run TikTok and Google ads for your app or website from your coding agent through the doad MCP server."
+    }
+  ]
+}

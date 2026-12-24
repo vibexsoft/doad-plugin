@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "doad": {
+      "type": "http",
+      "url": "https://doad.ai/mcp"
+    }
+  }
+}

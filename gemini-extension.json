@@ -1,0 +1,10 @@
+{
+  "name": "doad",
+  "version": "0.1.0",
+  "description": "Run TikTok and Google ads for your app or website: fill the ad brief, build a media plan, create paused campaigns and read their metrics.",
+  "mcpServers": {
+    "doad": {
+      "httpUrl": "https://doad.ai/mcp"
+    }
+  }
+}
